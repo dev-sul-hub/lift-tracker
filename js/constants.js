@@ -1,7 +1,7 @@
 /* ============================================================
    SECTION: CONFIG & CONSTANTS
    ============================================================ */
-const APP_VERSION = '2.8.0';
+const APP_VERSION = '2.9.0';
 
 /* bodyweight pseudo-series (chart tab) */
 const BW_KEY = '__BW__';
@@ -27,7 +27,7 @@ const PHASE_META = {
    any old backup that gets re-imported later. */
 const LEGACY_RENAMES = {
   'Reverse Pec Deck':          'Rear Delt Machine',
-  'Seated Calf Raise Machine': 'Calf Press (Leg Press)',
+  'Seated Calf Raise Machine': 'Flat Calf Press',
   'Ab Crunch':                 'Ab Crunch Machine',
   'Ab Machine':                'Lying Ab Machine',
   'Lat Pulldown':              'Machine Pulldown',
@@ -164,14 +164,12 @@ const LIB = [
   { n: 'Machine Chest Press', p: ['chest'], s: ['triceps','delt_front'] },
   { n: 'Flat Machine Press', p: ['chest_upper','chest_lower'], s: ['triceps','delt_front'] },
   { n: 'Incline Press (Plate)', p: ['chest_upper','delt_front'], s: ['triceps'] },
-  { n: 'Smith Incline Press', p: ['chest_upper','delt_front'], s: ['triceps'] },
-  { n: 'Incline Machine Press', p: ['chest_upper','delt_front'], s: ['triceps'] },
+  { n: 'Incline Press (Smith)', p: ['chest_upper','delt_front'], s: ['triceps'] },
   { n: 'Pec Deck', p: ['chest'], s: ['delt_front'] },
   { n: 'Seated Cable Fly', p: ['chest'], s: ['delt_front'] },
   /* low-to-high cable path loads the clavicular head, unlike the flat-path fly */
-  { n: 'Seated Low to High Cable Fly', p: ['chest_upper'], s: ['delt_front'] },
+  { n: 'Low to High Cable Fly', p: ['chest_upper'], s: ['delt_front'] },
   { n: 'DB Fly', p: ['chest'], s: ['delt_front'] },
-  { n: 'Cable Fly', p: ['chest'], s: ['delt_front'] },
   { n: 'Incline Cable Fly', p: ['chest_upper'], s: ['delt_front'] },
   { n: 'Push-up', bw: 1, p: ['chest'], s: ['triceps','delt_front','abs'] },
   { n: 'Dip', bw: 1, p: ['chest_lower','triceps'], s: ['delt_front'] },
@@ -187,7 +185,7 @@ const LIB = [
   { n: 'Cable Lateral Raise', p: ['delt_side'], s: ['traps_upper'] },
   { n: 'Machine Lateral Raise', p: ['delt_side'], s: [] },
   { n: 'Front Raise', p: ['delt_front'], s: ['delt_side'] },
-  { n: 'Reverse Fly', p: ['delt_rear'], s: ['traps_lower'] },
+  { n: 'DB Reverse Fly', p: ['delt_rear'], s: ['traps_lower'] },
   { n: 'Rear Delt Machine', p: ['delt_rear'], s: ['traps_lower'] },
   { n: 'Cable Rear Delt Fly', p: ['delt_rear'], s: ['traps_lower'] },
   { n: 'Face Pull', p: ['delt_rear','traps_lower'], s: ['traps_upper'] },
@@ -206,8 +204,11 @@ const LIB = [
   { n: 'Bench Dip', bw: 1, p: ['triceps'], s: ['delt_front','chest_lower'] },
   /* back */
   { n: 'Pull-up', bw: 1, p: ['lats'], s: ['biceps','traps_lower','forearms'] },
+  { n: 'Pull-up (Neutral Grip)', bw: 1, p: ['lats'], s: ['biceps','traps_lower','forearms'] },
   { n: 'Chin-up', bw: 1, p: ['lats','biceps'], s: ['traps_lower','forearms'] },
   { n: 'Assisted Pull-up', p: ['lats'], s: ['biceps','traps_lower'] },
+  { n: 'Single Arm Machine Pulldown', p: ['lats'], s: ['biceps'] },
+  { n: 'Single Arm Machine Pulldown (Plate)', p: ['lats'], s: ['biceps'] },
   { n: 'Machine Pulldown', p: ['lats'], s: ['biceps','traps_lower'] },
   { n: 'Cable Lat Pulldown', p: ['lats'], s: ['biceps','traps_lower'] },
   { n: 'Straight Arm Pulldown', p: ['lats'], s: ['triceps_long'] },
@@ -224,13 +225,14 @@ const LIB = [
   { n: 'Renegade Row', p: ['lats','abs'], s: ['biceps','obliques'] },
   { n: 'DB Shrug', p: ['traps_upper'], s: [] },
   { n: 'Barbell Shrug', p: ['traps_upper'], s: [] },
-  { n: 'Back Extension', bw: 1, p: ['erectors','glute_max'], s: ['hamstrings'] },
+  { n: '45 Degree Extension', bw: 1, p: ['erectors','glute_max'], s: ['hamstrings'] },
   { n: 'Superman', bw: 1, p: ['erectors'], s: ['glute_max'] },
   { n: 'Good Morning', p: ['hamstrings','erectors'], s: ['glute_max'] },
   /* biceps / forearms */
   { n: 'DB Curl', p: ['biceps'], s: ['brachialis','forearm_flex'] },
   { n: 'Incline DB Curl', p: ['biceps'], s: ['brachialis'] },
   { n: 'Hammer Curl', p: ['brachialis'], s: ['biceps','forearm_ext'] },
+  { n: 'Single Arm Hammer Preacher Curl', p: ['biceps'], s: ['forearms'] },
   { n: 'Preacher Hammer Curl', p: ['brachialis'], s: ['biceps','forearm_ext'] },
   { n: 'Cable Hammer Curl', p: ['brachialis'], s: ['biceps','forearm_ext'] },
   { n: 'Single Arm DB Preacher Curl', p: ['biceps'], s: ['brachialis'] },
@@ -266,7 +268,7 @@ const LIB = [
   { n: 'DB RDL', p: ['hamstrings','glute_max'], s: ['erectors'] },
   { n: 'Single Leg DB RDL', p: ['hamstrings','glute_max'], s: ['glute_med','erectors'] },
   { n: 'Nordic Curl', bw: 1, p: ['hamstrings'], s: ['calves_gastro'] },
-  { n: 'Lying Leg Curl Machine', p: ['hamstrings'], s: ['calves_gastro'] },
+  { n: 'Lying Leg Curl', p: ['hamstrings'], s: ['calves_gastro'] },
   { n: 'Seated Leg Curl', p: ['hamstrings'], s: [] },
   { n: 'DB Hip Thrust', p: ['glute_max'], s: ['hamstrings','quads'] },
   { n: 'Hip Thrust Machine', p: ['glute_max'], s: ['hamstrings'] },
@@ -277,11 +279,11 @@ const LIB = [
   { n: 'Kettlebell Swing', p: ['glute_max','hamstrings'], s: ['erectors','abs'] },
   { n: 'Calf Raise', p: ['calves_gastro'], s: ['calves_soleus'] },
   { n: 'Standing Calf Raise', p: ['calves_gastro'], s: ['calves_soleus'] },
-  { n: 'Seated Calf Raise', p: ['calves_soleus'], s: ['calves_gastro'] },
-  { n: 'Calf Press (Leg Press)', p: ['calves_gastro'], s: ['calves_soleus'] },
+  { n: 'Seated Calf Press', p: ['calves_soleus'], s: ['calves_gastro'] },
+  { n: 'Flat Calf Press', p: ['calves_gastro'], s: ['calves_soleus'] },
   /* the angled sled is a different machine and a different load scale — kept
      separate so the two series stay comparable within themselves */
-  { n: 'Calf Press (Angled)', p: ['calves_gastro'], s: ['calves_soleus'] },
+  { n: 'Angled Calf Press', p: ['calves_gastro'], s: ['calves_soleus'] },
   { n: 'Tibialis Raise', p: ['tibialis'], s: [] },
   /* abs / core */
   { n: 'Decline Weighted Sit-up', p: ['abs'], s: ['obliques'] },
@@ -295,7 +297,7 @@ const LIB = [
   { n: 'Lying Leg Raise', bw: 1, p: ['abs'], s: [] },
   { n: 'Russian Twist', p: ['obliques'], s: ['abs'] },
   { n: 'Cable Woodchop', p: ['obliques'], s: ['abs'] },
-  { n: 'Dumbbell Side Bend', p: ['obliques'], s: [] },
+  { n: 'DB Side Bend', p: ['obliques'], s: [] },
   { n: 'Plank', bw: 1, p: ['abs'], s: ['obliques','erectors'] },
   { n: 'Side Plank', bw: 1, p: ['obliques'], s: ['abs','glute_med'] },
   { n: 'Ab Wheel Rollout', bw: 1, p: ['abs'], s: ['lats','obliques'] },
@@ -323,10 +325,10 @@ const SEED = {
      supersetted into the press and crunch respectively, which is what keeps
      both leg days inside the 60-minute window at 2-minute rests. */
   gym: {
-    'Full Upper': ['Flat Machine Press','Machine Pulldown','Machine Fly','Machine Row','Machine Shoulder Press','Machine Lateral Raise'],
-    'Legs + Arms': ['Angled Leg Press','Calf Press (Angled)','Leg Extension','Seated Leg Curl','Cable Hammer Curl','Rope Pushdown','Ab Crunch Machine','Ab Coaster'],
-    Push: ['Incline Press (Plate)','Seated Cable Fly','Cable Lateral Raise','DB Shoulder Press','Overhead Cable Extension','Cable Tricep Pushdown'],
-    Pull: ['Cable Lat Pulldown','Lever Row','Incline DB Curl','Machine Preacher Curl','Rear Delt Machine','Face Pull'],
-    Legs: ['Hack Squat','Angled Leg Press','Calf Press (Angled)','Leg Extension','Seated Leg Curl','Back Extension','Ab Crunch Machine','Ab Coaster']
+    'Full Upper': ['Flat Machine Press','Single Arm Machine Pulldown','Machine Fly','Machine Row','Machine Lateral Raise','Machine Shoulder Press'],
+    'Legs + Arms': ['Angled Leg Press','Angled Calf Press','Leg Extension','Seated Leg Curl','EZ Bar Curl','Cable Tricep Pushdown','Ab Crunch Machine','Ab Coaster'],
+    Push: ['Incline Press (Smith)','Seated Cable Fly','Overhead Cable Extension','Rope Pushdown','DB Shoulder Press','Cable Lateral Raise'],
+    Pull: ['Lever Row','Cable Lat Pulldown','Incline DB Curl','Single Arm Hammer Preacher Curl','Rear Delt Machine','Face Pull'],
+    Legs: ['Hack Squat','Angled Leg Press','Angled Calf Press','Leg Extension','Seated Leg Curl','45 Degree Extension','Ab Crunch Machine','Ab Coaster']
   }
 };
