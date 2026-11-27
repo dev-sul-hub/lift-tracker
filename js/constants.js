@@ -1,7 +1,7 @@
 /* ============================================================
    SECTION: CONFIG & CONSTANTS
    ============================================================ */
-const APP_VERSION = '2.7.0';
+const APP_VERSION = '2.8.0';
 
 /* bodyweight pseudo-series (chart tab) */
 const BW_KEY = '__BW__';
@@ -164,9 +164,12 @@ const LIB = [
   { n: 'Machine Chest Press', p: ['chest'], s: ['triceps','delt_front'] },
   { n: 'Flat Machine Press', p: ['chest_upper','chest_lower'], s: ['triceps','delt_front'] },
   { n: 'Incline Press (Plate)', p: ['chest_upper','delt_front'], s: ['triceps'] },
+  { n: 'Smith Incline Press', p: ['chest_upper','delt_front'], s: ['triceps'] },
   { n: 'Incline Machine Press', p: ['chest_upper','delt_front'], s: ['triceps'] },
   { n: 'Pec Deck', p: ['chest'], s: ['delt_front'] },
   { n: 'Seated Cable Fly', p: ['chest'], s: ['delt_front'] },
+  /* low-to-high cable path loads the clavicular head, unlike the flat-path fly */
+  { n: 'Seated Low to High Cable Fly', p: ['chest_upper'], s: ['delt_front'] },
   { n: 'DB Fly', p: ['chest'], s: ['delt_front'] },
   { n: 'Cable Fly', p: ['chest'], s: ['delt_front'] },
   { n: 'Incline Cable Fly', p: ['chest_upper'], s: ['delt_front'] },
@@ -212,6 +215,7 @@ const LIB = [
   { n: 'Barbell Row', p: ['lats','traps_lower'], s: ['biceps','erectors','delt_rear'] },
   { n: 'Seated Cable Row', p: ['lats','traps_lower'], s: ['biceps','delt_rear'] },
   { n: 'Machine Row', p: ['lats','traps_lower'], s: ['biceps','delt_rear'] },
+  { n: 'Lever Row', p: ['lats','traps_lower'], s: ['biceps','delt_rear'] },
   { n: 'Chest Supported Row', p: ['traps_lower','lats'], s: ['delt_rear','biceps'] },
   { n: 'T-Bar Row', p: ['lats','traps_lower'], s: ['biceps','erectors'] },
   { n: 'Single Arm Cable Row', p: ['lats'], s: ['biceps','obliques'] },
@@ -275,6 +279,9 @@ const LIB = [
   { n: 'Standing Calf Raise', p: ['calves_gastro'], s: ['calves_soleus'] },
   { n: 'Seated Calf Raise', p: ['calves_soleus'], s: ['calves_gastro'] },
   { n: 'Calf Press (Leg Press)', p: ['calves_gastro'], s: ['calves_soleus'] },
+  /* the angled sled is a different machine and a different load scale — kept
+     separate so the two series stay comparable within themselves */
+  { n: 'Calf Press (Angled)', p: ['calves_gastro'], s: ['calves_soleus'] },
   { n: 'Tibialis Raise', p: ['tibialis'], s: [] },
   /* abs / core */
   { n: 'Decline Weighted Sit-up', p: ['abs'], s: ['obliques'] },
@@ -282,6 +289,7 @@ const LIB = [
   { n: 'Crunch', bw: 1, p: ['abs'], s: [] },
   { n: 'Cable Crunch', p: ['abs'], s: ['obliques'] },
   { n: 'Ab Crunch Machine', p: ['abs'], s: [] },
+  { n: 'Ab Coaster', p: ['abs'], s: [] },
   { n: 'Incline Leg Lift', bw: 1, p: ['abs'], s: ['obliques','quads'] },
   { n: 'Hanging Leg Raise', bw: 1, p: ['abs'], s: ['obliques','forearms'] },
   { n: 'Lying Leg Raise', bw: 1, p: ['abs'], s: [] },
@@ -311,12 +319,14 @@ const SEED = {
     'Legs + Arms': ['Goblet Squat','Preacher Hammer Curl','Leg Extension','Skull Crusher','Single Leg DB RDL','Calf Raise','DB Curl'],
     Abs: ['Decline Weighted Sit-up','Incline Leg Lift','Dumbbell Side Bend']
   },
+  /* five fixed days, Tue/Wed/Fri/Sat/Sun. Calf press and Ab Coaster are
+     supersetted into the press and crunch respectively, which is what keeps
+     both leg days inside the 60-minute window at 2-minute rests. */
   gym: {
-    Push: ['Incline Press (Plate)','Pec Deck','Overhead Cable Extension','Rope Pushdown','Machine Shoulder Press','Cable Lateral Raise'],
-    Pull: ['Seated Cable Row','Cable Lat Pulldown','Incline Machine Curl','Machine Preacher Curl','Rear Delt Machine','Face Pull'],
-    Legs: ['Hack Squat','Barbell Romanian Deadlift','Leg Press','Calf Press (Leg Press)','Leg Extension','Seated Leg Curl','Ab Crunch Machine','Ab Coaster'],
-    'Full Upper': ['Flat Machine Press','DB Lateral Raise','Seated Cable Fly','Machine Shoulder Press','Machine Row','Machine Pulldown'],
-    'Legs + Arms': ['Leg Press','Leg Extension','Calf Press (Leg Press)','Seated Leg Curl','Cable Hammer Curl','Rope Pushdown','Ab Crunch Machine'],
-    Abs: ['Ab Crunch Machine','Ab Coaster','Hanging Leg Raise']
+    'Full Upper': ['Flat Machine Press','Machine Pulldown','Machine Fly','Machine Row','Machine Shoulder Press','Machine Lateral Raise'],
+    'Legs + Arms': ['Angled Leg Press','Calf Press (Angled)','Leg Extension','Seated Leg Curl','Cable Hammer Curl','Rope Pushdown','Ab Crunch Machine','Ab Coaster'],
+    Push: ['Incline Press (Plate)','Seated Cable Fly','Cable Lateral Raise','DB Shoulder Press','Overhead Cable Extension','Cable Tricep Pushdown'],
+    Pull: ['Cable Lat Pulldown','Lever Row','Incline DB Curl','Machine Preacher Curl','Rear Delt Machine','Face Pull'],
+    Legs: ['Hack Squat','Angled Leg Press','Calf Press (Angled)','Leg Extension','Seated Leg Curl','Back Extension','Ab Crunch Machine','Ab Coaster']
   }
 };
