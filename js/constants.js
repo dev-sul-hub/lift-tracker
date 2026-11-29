@@ -1,7 +1,7 @@
 /* ============================================================
    SECTION: CONFIG & CONSTANTS
    ============================================================ */
-const APP_VERSION = '2.9.0';
+const APP_VERSION = '2.9.1';
 
 /* bodyweight pseudo-series (chart tab) */
 const BW_KEY = '__BW__';
@@ -165,6 +165,7 @@ const LIB = [
   { n: 'Flat Machine Press', p: ['chest_upper','chest_lower'], s: ['triceps','delt_front'] },
   { n: 'Incline Press (Plate)', p: ['chest_upper','delt_front'], s: ['triceps'] },
   { n: 'Incline Press (Smith)', p: ['chest_upper','delt_front'], s: ['triceps'] },
+  { n: 'Machine Fly', p: ['chest'], s: ['delt_front'] },
   { n: 'Pec Deck', p: ['chest'], s: ['delt_front'] },
   { n: 'Seated Cable Fly', p: ['chest'], s: ['delt_front'] },
   /* low-to-high cable path loads the clavicular head, unlike the flat-path fly */
@@ -315,11 +316,11 @@ const CARDIO_COLOR = '#e83a8e';
 const SEED = {
   home: {
     Push: ['Incline DB Bench Press','DB Lateral Raise','DB Fly','Tricep Kickback','DB Shoulder Press','Skull Crusher'],
-    Pull: ['DB Row','Single Arm DB Preacher Curl','Pull-up','Incline DB Curl','Reverse Fly','Upright Row'],
+    Pull: ['DB Row','Single Arm DB Preacher Curl','Pull-up','Incline DB Curl','DB Reverse Fly','Upright Row'],
     Legs: ['Suitcase Squat','Calf Raise','DB Deadlift','DB Hip Thrust','Bulgarian Split Squat','Nordic Curl'],
-    'Full Upper': ['Incline DB Bench Press','Pull-up','DB Fly','DB Row','Arnold Press','Reverse Fly'],
+    'Full Upper': ['Incline DB Bench Press','Pull-up','DB Fly','DB Row','Arnold Press','DB Reverse Fly'],
     'Legs + Arms': ['Goblet Squat','Preacher Hammer Curl','Leg Extension','Skull Crusher','Single Leg DB RDL','Calf Raise','DB Curl'],
-    Abs: ['Decline Weighted Sit-up','Incline Leg Lift','Dumbbell Side Bend']
+    Abs: ['Decline Weighted Sit-up','Incline Leg Lift','DB Side Bend']
   },
   /* five fixed days, Tue/Wed/Fri/Sat/Sun. Calf press and Ab Coaster are
      supersetted into the press and crunch respectively, which is what keeps
@@ -327,8 +328,13 @@ const SEED = {
   gym: {
     'Full Upper': ['Flat Machine Press','Single Arm Machine Pulldown','Machine Fly','Machine Row','Machine Lateral Raise','Machine Shoulder Press'],
     'Legs + Arms': ['Angled Leg Press','Angled Calf Press','Leg Extension','Seated Leg Curl','EZ Bar Curl','Cable Tricep Pushdown','Ab Crunch Machine','Ab Coaster'],
-    Push: ['Incline Press (Smith)','Seated Cable Fly','Overhead Cable Extension','Rope Pushdown','DB Shoulder Press','Cable Lateral Raise'],
-    Pull: ['Lever Row','Cable Lat Pulldown','Incline DB Curl','Single Arm Hammer Preacher Curl','Rear Delt Machine','Face Pull'],
+    /* order is priority-first: heaviest compound, then the overhead press
+       BEFORE any direct triceps work, then side delts while still fresh.
+       Pressing last behind six tricep sets measures tricep fatigue. */
+    Push: ['Incline Press (Smith)','DB Shoulder Press','Cable Lateral Raise','Seated Cable Fly','Overhead Cable Extension','Rope Pushdown'],
+    /* rear delts ahead of biceps: biceps are pre-fatigued by the rows wherever
+       they sit, and rear delts are the V-taper priority, not the arms. */
+    Pull: ['Lever Row','Cable Lat Pulldown','Rear Delt Machine','Face Pull','Incline DB Curl','Single Arm Hammer Preacher Curl'],
     Legs: ['Hack Squat','Angled Leg Press','Angled Calf Press','Leg Extension','Seated Leg Curl','45 Degree Extension','Ab Crunch Machine','Ab Coaster']
   }
 };
