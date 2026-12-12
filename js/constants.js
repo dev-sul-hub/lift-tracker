@@ -1,7 +1,7 @@
 /* ============================================================
    SECTION: CONFIG & CONSTANTS
    ============================================================ */
-const APP_VERSION = '2.10.0';
+const APP_VERSION = '2.10.1';
 
 /* bodyweight pseudo-series (chart tab) */
 const BW_KEY = '__BW__';
@@ -332,8 +332,10 @@ const SEED = {
   gym: {
     'Full Upper': ['Flat Machine Press','Single Arm Machine Pulldown','Machine Fly','Machine Row','Machine Lateral Raise','Machine Shoulder Press'],
     'Legs + Arms': ['Angled Leg Press','Angled Calf Press','Seated Leg Curl','Leg Extension','Single Arm Preacher Curl (Plate)','Cable Tricep Pushdown','Ab Crunch Machine','Ab Coaster'],
-    Push: ['Incline Press (Smith)','Cable Lateral Raise','DB Shoulder Press','Overhead Cable Extension','Single Arm Cable Tricep Extension','Low to High Cable Fly'],
+    Push: ['Incline Press (Smith)','Cable Lateral Raise','DB Shoulder Press','Low to High Cable Fly','Overhead Cable Extension','Single Arm Cable Tricep Extension'],
     Pull: ['Lever Row','Cable Lat Pulldown','Rear Delt Machine','Cable Rear Delt Fly','Bayesian Curl','Single Arm Hammer Preacher Curl'],
-    Legs: ['Hack Squat','Angled Calf Press','45 Degree Extension','Seated Leg Curl','Leg Extension','Ab Crunch Machine','Ab Coaster']
+    /* gastroc on Wed (knee extended), soleus on Sun (knee bent) — the
+       gastroc crosses the knee, so bending it leaves the soleus working */
+    Legs: ['Hack Squat','Seated Calf Press','45 Degree Extension','Seated Leg Curl','Leg Extension','Ab Crunch Machine','Ab Coaster']
   }
 };
