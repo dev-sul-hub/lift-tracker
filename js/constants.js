@@ -1,7 +1,7 @@
 /* ============================================================
    SECTION: CONFIG & CONSTANTS
    ============================================================ */
-const APP_VERSION = '2.9.1';
+const APP_VERSION = '2.10.0';
 
 /* bodyweight pseudo-series (chart tab) */
 const BW_KEY = '__BW__';
@@ -197,6 +197,8 @@ const LIB = [
   { n: 'Skull Crusher', p: ['triceps'], s: [] },
   { n: 'Tricep Kickback', p: ['triceps'], s: [] },
   { n: 'Cable Tricep Pushdown', p: ['triceps_lat'], s: ['triceps_long'] },
+  { n: 'Single Arm Cable Tricep Extension', p: ['triceps'], s: [] },
+  { n: 'Tricep Press Machine', p: ['triceps'], s: [] },
   { n: 'Rope Pushdown', p: ['triceps_lat'], s: ['triceps_long'] },
   { n: 'Overhead Cable Extension', p: ['triceps_long'], s: ['triceps_lat'] },
   { n: 'Overhead DB Extension', p: ['triceps_long'], s: ['triceps_lat'] },
@@ -237,9 +239,11 @@ const LIB = [
   { n: 'Preacher Hammer Curl', p: ['brachialis'], s: ['biceps','forearm_ext'] },
   { n: 'Cable Hammer Curl', p: ['brachialis'], s: ['biceps','forearm_ext'] },
   { n: 'Single Arm DB Preacher Curl', p: ['biceps'], s: ['brachialis'] },
+  { n: 'Single Arm Preacher Curl (Plate)', p: ['biceps'], s: ['brachialis'] },
   { n: 'Machine Preacher Curl', p: ['biceps'], s: ['brachialis'] },
   { n: 'Incline Machine Curl', p: ['biceps'], s: ['brachialis'] },
   { n: 'EZ Bar Curl', p: ['biceps'], s: ['brachialis','forearm_flex'] },
+  { n: 'Bayesian Curl', p: ['biceps'], s: ['brachialis'] },
   { n: 'Cable Curl', p: ['biceps'], s: ['brachialis'] },
   { n: 'Concentration Curl', p: ['biceps'], s: ['brachialis'] },
   { n: 'Spider Curl', p: ['biceps'], s: [] },
@@ -327,14 +331,9 @@ const SEED = {
      both leg days inside the 60-minute window at 2-minute rests. */
   gym: {
     'Full Upper': ['Flat Machine Press','Single Arm Machine Pulldown','Machine Fly','Machine Row','Machine Lateral Raise','Machine Shoulder Press'],
-    'Legs + Arms': ['Angled Leg Press','Angled Calf Press','Leg Extension','Seated Leg Curl','EZ Bar Curl','Cable Tricep Pushdown','Ab Crunch Machine','Ab Coaster'],
-    /* order is priority-first: heaviest compound, then the overhead press
-       BEFORE any direct triceps work, then side delts while still fresh.
-       Pressing last behind six tricep sets measures tricep fatigue. */
-    Push: ['Incline Press (Smith)','DB Shoulder Press','Cable Lateral Raise','Seated Cable Fly','Overhead Cable Extension','Rope Pushdown'],
-    /* rear delts ahead of biceps: biceps are pre-fatigued by the rows wherever
-       they sit, and rear delts are the V-taper priority, not the arms. */
-    Pull: ['Lever Row','Cable Lat Pulldown','Rear Delt Machine','Face Pull','Incline DB Curl','Single Arm Hammer Preacher Curl'],
-    Legs: ['Hack Squat','Angled Leg Press','Angled Calf Press','Leg Extension','Seated Leg Curl','45 Degree Extension','Ab Crunch Machine','Ab Coaster']
+    'Legs + Arms': ['Angled Leg Press','Angled Calf Press','Seated Leg Curl','Leg Extension','Single Arm Preacher Curl (Plate)','Cable Tricep Pushdown','Ab Crunch Machine','Ab Coaster'],
+    Push: ['Incline Press (Smith)','Cable Lateral Raise','DB Shoulder Press','Overhead Cable Extension','Single Arm Cable Tricep Extension','Low to High Cable Fly'],
+    Pull: ['Lever Row','Cable Lat Pulldown','Rear Delt Machine','Cable Rear Delt Fly','Bayesian Curl','Single Arm Hammer Preacher Curl'],
+    Legs: ['Hack Squat','Angled Calf Press','45 Degree Extension','Seated Leg Curl','Leg Extension','Ab Crunch Machine','Ab Coaster']
   }
 };
