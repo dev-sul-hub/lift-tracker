@@ -1,7 +1,7 @@
 /* ============================================================
    SECTION: CONFIG & CONSTANTS
    ============================================================ */
-const APP_VERSION = '2.10.1';
+const APP_VERSION = '2.10.2';
 
 /* bodyweight pseudo-series (chart tab) */
 const BW_KEY = '__BW__';
@@ -228,7 +228,10 @@ const LIB = [
   { n: 'Renegade Row', p: ['lats','abs'], s: ['biceps','obliques'] },
   { n: 'DB Shrug', p: ['traps_upper'], s: [] },
   { n: 'Barbell Shrug', p: ['traps_upper'], s: [] },
-  { n: '45 Degree Extension', bw: 1, p: ['erectors','glute_max'], s: ['hamstrings'] },
+  /* Loaded, not bodyweight: Sean holds a plate. Dropping bw:1 frees the weight
+     input and keeps recalcBWEntries() from overwriting it on every weigh-in.
+     e1RM therefore tracks plate progression, not total system load. */
+  { n: '45 Degree Extension', p: ['erectors','glute_max'], s: ['hamstrings'] },
   { n: 'Superman', bw: 1, p: ['erectors'], s: ['glute_max'] },
   { n: 'Good Morning', p: ['hamstrings','erectors'], s: ['glute_max'] },
   /* biceps / forearms */

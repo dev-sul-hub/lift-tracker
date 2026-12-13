@@ -1,5 +1,5 @@
 /* Lift Tracker service worker — bump CACHE version on every deploy */
-const CACHE = 'lift-tracker-v2.10.1';
+const CACHE = 'lift-tracker-v2.10.2';
 const ASSETS = [
   './',
   './index.html',
